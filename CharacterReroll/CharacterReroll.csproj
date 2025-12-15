@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	<OutputType>Exe</OutputType>
+	<TargetFramework>net8.0</TargetFramework>
+	<StartupObject>CharacterReroll.Program</StartupObject>
+	<Nullable>enable</Nullable>
+	<ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+	<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	<Authors>Gurei-471</Authors>
+	<Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+	<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<None Update="AppSettings.json">
+	  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	</None>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+	<Compile Remove="Debug\*.cs" />
+  </ItemGroup>
+
+  <Target Name="PackCopy" AfterTargets="Pack" Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+	<Copy SourceFiles="$(ProjectDir)bin\$(Configuration)\$(PackageId).$(Version).nupkg" DestinationFolder="$(ProjectDir)\..\LocalNuGet\" />
+  </Target>
+</Project>
