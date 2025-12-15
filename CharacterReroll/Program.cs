@@ -1,8 +1,7 @@
 ﻿using CharacterReroll.Base;
-using CharacterReroll.Log;
+using CharacterReroll.Logger;
+using System.IO.Compression;
 using System.Reflection;
-using System.Security.Cryptography;
-using System.Threading.Tasks;
 
 namespace CharacterReroll;
 
@@ -24,8 +23,10 @@ public static class Program
 
     public static async Task NextCurrentLogPath()
     {
+        string name = Path.Combine(LogPath, DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".log");
+        if (CurrentLogPath == name) return;
         LogWriter? writer = CurrentLogWriter;
-        CurrentLogPath = Path.Combine(LogPath, DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".log");
+        CurrentLogPath = name;
         CurrentLogWriter = new(CurrentLogPath);
         if (writer != null) await writer.ShutdownAsync();
     }
@@ -180,7 +181,7 @@ public static class Program
                 {
                     for (int i = 0; i < classs.Count; i++)
                     {
-                        Console.SetCursorPosition(0, top + i);
+                        Console.SetCursorPosition(0, top + i - classs.Count);
                         Console.Write("{0} {1}", index == i ? ">" : " ", classs[i].FullName);
                     }
 
@@ -256,7 +257,7 @@ public static class Program
                         {
                             roll_conut += 1;
                             if (roll_conut % configuration.ZipCount == 0)
-                                zipTasks.Add(ZipLog());
+                                zipTasks.Add(NextCurrentLogPath());
                         }
                     }
                 })
@@ -272,15 +273,8 @@ public static class Program
         );
         if (CurrentLogWriter != null) await CurrentLogWriter.ShutdownAsync();
         if (ResultLogWriter != null) await ResultLogWriter.ShutdownAsync();
-        ZipHelper.AddEntry(CurrentLogPath);
-        ZipHelper.AddEntry(ResultLogPath);
-        ZipHelper.Dispose();
-    }
-
-    private static async Task ZipLog()
-    {
-        string path = CurrentLogPath;
-        await NextCurrentLogPath();
-        ZipHelper.AddEntry(path);
+        Console.WriteLine("a");
+        ZipFile.CreateFromDirectory(LogPath, CurrentZipFile, CompressionLevel.Optimal, false);
+        Console.WriteLine("b");
     }
 }

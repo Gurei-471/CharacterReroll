@@ -1,4 +1,4 @@
-﻿using CharacterReroll.Log;
+﻿using CharacterReroll.Logger;
 
 namespace CharacterReroll.Base;
 

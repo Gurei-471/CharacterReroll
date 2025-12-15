@@ -6,12 +6,12 @@
 	<StartupObject>CharacterReroll.Program</StartupObject>
 	<Nullable>enable</Nullable>
 	<ImplicitUsings>enable</ImplicitUsings>
+	<Authors>Gurei-471</Authors>
+	<Version>1.0.3</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
 	<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-	<Authors>Gurei-471</Authors>
-	<Version>1.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -25,7 +25,7 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
-	<Compile Remove="Debug\*.cs" />
+	<Compile Remove="DebugProgram\*.cs" />
   </ItemGroup>
 
   <Target Name="PackCopy" AfterTargets="Pack" Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
